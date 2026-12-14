@@ -1,0 +1,13 @@
+{
+  "name": "swyftdigital-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Swyft Digital: Facebook and Google lead ads with appointment setting for home-service businesses.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "todos": "node scripts/check.mjs --todos"
+  }
+}
