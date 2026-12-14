@@ -1,5 +1,5 @@
 // Page content. Original copy only. No invented stats, testimonials, clients, prices or guarantees.
-// Anything Colin has not confirmed is a visible todo('…') marker, never a guess.
+// Anything Colin has not confirmed is a hidden todo('…') HTML comment (never shown to visitors), never a guess.
 import {
   biz, esc, todo, cta, callBtn, eyebrow, breadcrumbs, answerBlock, faqSection, formFields, leadSection,
   finalCta, related, card, serviceSchema, orgRef, PERSON_ID, abs, plain, nav, BUILD_DATE,
@@ -124,7 +124,7 @@ function home() {
     <div class="why">
       <div><h3>Run by a pest control owner</h3><p>Colin Speer owns a pest control company and runs these Facebook and Google lead campaigns for it. Swyft Digital runs the same kind of campaigns for other home-service owners. <a href="/about/">About Colin</a></p></div>
       <div><h3>The ads and the follow-up in one place</h3><p>The team running your ads also has the setter calling the leads, so a new lead does not sit in an inbox between two vendors.</p></div>
-      <div><h3>More reasons</h3><p>${todo('add any further reasons Colin approves (for example setter hours, contract terms, reporting). Do not add stats or client results without proof.')}</p></div>
+      ${todo('add a third “More reasons” card once Colin approves further reasons (for example setter hours, contract terms, reporting). Do not add stats or client results without proof.')}
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@ function home() {
           <li>Your calendar. Appointments land on it.</li>
           <li>The appointment itself: you or your team quote and close the job.</li>
           <li>The customer and the work.</li>
-          <li>${todo('confirm who owns the ad accounts (Facebook Business Manager, Google Ads) and the lead data.')}</li>
+          ${todo('confirm who owns the ad accounts (Facebook Business Manager, Google Ads) and the lead data.')}
         </ul>
       </article>
       <article class="run">
@@ -154,7 +154,7 @@ function home() {
           <li>Ad copy and targeting for the area you serve.</li>
           <li>The setter who calls the leads.</li>
           <li>Booking appointments onto your calendar.</li>
-          <li>${todo('confirm what reporting the client gets and how often.')}</li>
+          ${todo('confirm what reporting the client gets and how often.')}
         </ul>
       </article>
     </div>
@@ -258,7 +258,7 @@ function google() {
     <h3>Search ad copy</h3>
     <p>Ad text written around your offer and your service area, approved by you before it runs.</p>
     <h3>Where the click goes</h3>
-    <p>${todo('confirm whether clicks go to a call, a landing page Swyft Digital builds, the client’s own site, or a lead form, and whether call tracking and conversion tracking are set up.')}</p>
+    ${todo('confirm whether clicks go to a call, a landing page Swyft Digital builds, the client’s own site, or a lead form, and whether call tracking and conversion tracking are set up.')}
 
     <h2>Google ads or Facebook lead ads?</h2>
     <p>Google reaches people searching right now. Facebook reaches homeowners before they search. If you want both, we can run both. See <a href="/facebook-lead-ads/">Facebook lead ads for home services</a>.</p>
@@ -291,8 +291,9 @@ function setter() {
   const faq = faqSection([
     { q: 'Who is the setter?', a: `The setter works for Swyft Digital, not for you. You do not hire, train or manage them. ${todo('confirm whether setters are in-house or contracted, and whether they are US-based.')}` },
     { q: 'Where do booked appointments show up?', a: `On your calendar, with the rest of your schedule. ${todo('list supported calendar tools.')}` },
-    { q: 'Can the setter call leads from my other sources?', a: `${todo('confirm whether the setter only calls leads from Swyft Digital ads, or can also work leads from the client’s other sources.')}` },
   ], 'Appointment setting: questions', 'as-faq');
+  // FAQ “Can the setter call leads from my other sources?” is held back until answered.
+  const faqTodo = todo('FAQ “Can the setter call leads from my other sources?”: confirm whether the setter only calls leads from Swyft Digital ads, or can also work leads from the client’s other sources, then add the question back to the FAQ.');
   const body = `${hero(bc.html, 'Appointment setting for home-service leads', lede, ctaRow())}
 
 <section class="section wrap">
@@ -308,7 +309,7 @@ function setter() {
       <li><strong>Answers basic questions</strong> using what you give us: your offer, your service area and how you work.</li>
       <li><strong>Books the appointment</strong> onto your calendar.</li>
     </ol>
-    <p>${todo('confirm setter hours, how many call attempts are made, whether texts are sent, and what details are added to each booked appointment.')}</p>
+    ${todo('confirm setter hours, how many call attempts are made, whether texts are sent, and what details are added to each booked appointment.')}
 
     <h2>What the setter does not do</h2>
     <p>The setter does not quote prices you have not approved and does not run the appointment. Quoting the job and closing it stay with you.</p>
@@ -322,6 +323,7 @@ function setter() {
 </section>
 
 ${faq.html}
+${faqTodo}
 
 ${related([C.fb, C.google, C.how])}
 
@@ -364,7 +366,7 @@ function howItWorks() {
       <li>Access to your calendar so the setter can book appointments onto it.</li>
       <li>Real photos of your business if you want them in the ads. We do not use stock or AI images of crews.</li>
     </ul>
-    <p>${todo('confirm onboarding steps and any other access needed (ad accounts, Facebook Page, Google Business Profile).')}</p>
+    ${todo('confirm onboarding steps and any other access needed (ad accounts, Facebook Page, Google Business Profile).')}
   </div>
 </section>
 
@@ -399,12 +401,8 @@ function about() {
 </section>
 
 <section class="section wrap">
-  <div class="split">
-    <div>
-      <div class="photo-slot" role="img" aria-label="Placeholder for a real photo of Colin Speer">
-        ${todo('add a real photo of Colin Speer (no stock or AI images), with alt text such as “Colin Speer, owner of Swyft Digital”.')}
-      </div>
-    </div>
+  ${todo('add a real photo of Colin Speer (no stock or AI images), with alt text such as “Colin Speer, owner of Swyft Digital”. Restore the two-column .split layout with the photo in the left column.')}
+  <div>
     <div class="prose">
       <h2>A pest control owner running lead ads</h2>
       <p>Colin Speer owns a pest control company. He runs Facebook and Google lead ads for it, with leads called and booked onto the calendar, the same approach Swyft Digital offers. ${todo('confirm whether to name Colin’s pest control company and link to it.')}</p>
@@ -412,7 +410,7 @@ function about() {
 
       <h2>An operator who buys and builds businesses</h2>
       <p>Colin is an operator. He buys and builds businesses, and Swyft Digital is one of them. It is a brand of ${biz.parent}, which also runs <a href="${biz.parentSite}">Swyft</a>, an outsourced door-to-door sales company for home-service and telecom companies.</p>
-      <p>${todo('add any other businesses or background Colin wants listed. No invented history.')}</p>
+      ${todo('add any other businesses or background Colin wants listed. No invented history.')}
 
       <h2>Talk to Colin</h2>
       <p>Call <a href="tel:${biz.tel}">${biz.phone}</a>, email <a href="mailto:${biz.email}">${biz.email}</a> or <a href="/contact/#lead-form">book a call</a>.</p>
@@ -454,12 +452,7 @@ function contact() {
 
 ${leadSection()}
 
-<section class="section wrap" aria-labelledby="hl-h">
-  <div class="embed-slot">
-    <p class="embed-label" id="hl-h">Calendar booking</p>
-    <p>${todo('if Colin provides a HighLevel form or calendar embed, place it here and retire the email form above.')}</p>
-  </div>
-</section>
+${todo('if Colin provides a HighLevel form or calendar embed, add a “Calendar booking” section here and retire the email form above.')}
 
 <section class="section wrap prose">
   <h2>What happens after you book a call</h2>
@@ -520,7 +513,7 @@ function privacy() {
   const bc = breadcrumbs([['Privacy policy', path]]);
   const body = `${hero(bc.html, 'Privacy policy', 'How Swyft Digital handles the information you send through this website.')}
 <section class="section wrap prose">
-  <p>${todo('have this policy reviewed before launch. Add the effective date and governing state.')}</p>
+  ${todo('have this policy reviewed before launch. Add the effective date and governing state.')}
   <h2>Who we are</h2>
   <p>This website is run by ${biz.parent}, doing business as Swyft Digital. Contact: <a href="mailto:${biz.email}">${biz.email}</a>, <a href="tel:${biz.tel}">${biz.phone}</a>.</p>
   <h2>What we collect</h2>
@@ -542,7 +535,7 @@ function terms() {
   const bc = breadcrumbs([['Terms of service', path]]);
   const body = `${hero(bc.html, 'Terms of service', 'Terms for using the Swyft Digital website.')}
 <section class="section wrap prose">
-  <p>${todo('have these terms reviewed before launch. Add the effective date and governing law.')}</p>
+  ${todo('have these terms reviewed before launch. Add the effective date and governing law.')}
   <h2>About this website</h2>
   <p>This website is run by ${biz.parent}, doing business as Swyft Digital. It describes our services in general terms. It is not an offer or a contract.</p>
   <h2>No guarantees</h2>

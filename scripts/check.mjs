@@ -1,6 +1,6 @@
 // Checks the built site: internal links and anchors resolve, one H1 per page, unique titles,
 // JSON-LD parses, FAQ schema matches visible FAQ text, every page within 2 clicks of home,
-// money pages linked from nav/footer, no CNAME, no prices or guarantee language.
+// money pages linked from nav/footer, no visible TODO text (comments only), no CNAME, no prices or guarantee language.
 // Usage: node scripts/check.mjs
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
@@ -12,7 +12,7 @@ const money = ['/facebook-lead-ads/', '/google-ads/', '/appointment-setting/'];
 const fileOf = (p) => join(ROOT, p === '/' ? 'index.html' : p.slice(1) + 'index.html');
 const errors = [];
 const fail = (m) => errors.push(m);
-const strip = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<span class="todo">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const strip = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 const html = Object.fromEntries(pages.map((p) => [p, readFileSync(fileOf(p), 'utf8')]));
 html['/404.html'] = readFileSync(join(ROOT, '404.html'), 'utf8');
@@ -69,6 +69,10 @@ for (const [p, h] of Object.entries(html)) {
   if (/\$\s?\d/.test(visible)) fail(`${p}: price-like text`);
   if (/\d+\s?%/.test(visible)) fail(`${p}: percentage stat`);
   if (/testimonial|guaranteed results|we guarantee/i.test(visible)) fail(`${p}: testimonial/guarantee wording`);
+  // Internal notes must never be visible: TODOs live only in HTML comments.
+  const noComments = h.replace(/<!--[\s\S]*?-->/g, '');
+  if (/\bTODO\b/i.test(noComments)) fail(`${p}: visible TODO text outside an HTML comment`);
+  if (/class="[^"]*\btodo\b/.test(h)) fail(`${p}: .todo element present`);
 
   // links
   const out = new Set();

@@ -41,8 +41,8 @@ export const nav = [
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Visible TODO for a fact Colin still has to confirm. Also left as an HTML comment for search. */
-export const todo = (t) => `<!-- TODO: ${t.replace(/--/g, '-')} --><span class="todo">TODO: ${esc(t)}</span>`;
+/** Hidden TODO (HTML comment only, never shown to visitors) for a fact Colin still has to confirm. Listed by `npm run todos`. */
+export const todo = (t) => `<!-- TODO: ${t.replace(/--/g, '-')} -->`;
 
 export const abs = (p) => SITE_URL + p;
 const ORG_ID = abs('/#organization');
@@ -154,11 +154,10 @@ export function breadcrumbs(trail) {
 export const answerBlock = (text, label = 'In short') =>
   `<div class="answer" role="note"><p class="answer-label">${label}</p><p>${text}</p></div>`;
 
-/** Plain text for schema: drop TODO markers and tags so schema matches the visible sentence. */
+/** Plain text for schema: drop TODO comments and tags so schema matches the visible sentence. */
 export const plain = (html) =>
   html
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<span class="todo">[\s\S]*?<\/span>/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
